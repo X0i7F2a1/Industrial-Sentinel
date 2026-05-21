@@ -1,0 +1,13 @@
+# Project dependencies for Industrial Sentinel
+# Python 3.12+
+
+pydantic>=2.0
+pyyaml>=6.0
+structlog>=24.0
+python-dotenv
+asyncio
+orjson # For fast JSON serialization/deserialization
+numpy
+scipy # For mathematical analysis in Diagnosis Agent
+requests # For HTTP calls (e.g., to external databases)
+motor # For MongoDB connection (if used for state persistence)

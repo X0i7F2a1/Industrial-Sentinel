@@ -1,0 +1,17 @@
+# pyproject.toml
+[tool.poetry]
+name = "industrial-sentinel"
+version = "0.1.0"
+description = "Multi-Agent Quality Closed-Loop System for SMT PCB Assembly Inspection."
+authors = ["AI Engineer <ai@example.com>"]
+license = "MIT"
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.12"
+pydantic = "^2.0"
+pyyaml = "^6.0"
+structlog = "^24.0"
+
+[build-system]
+requires = ["poetry-core"]
