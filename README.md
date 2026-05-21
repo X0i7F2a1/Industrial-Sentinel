@@ -40,6 +40,3 @@ This phase takes the root cause analysis from Diagnosis and determines physical 
 3. **Run**: Start the system agents using the main entry point script (e.g., `python src/pipeline.py` for end-to-end test).
 | Decision Agent | Optimization Strategy | 8,000 - 12,000 | 2,000 | ~10,000 - 14,000 | 10-20 | Medium |
 | Execution Agent | Adjustment/Monitor | 500 - 2,000 | 500 | ~1,000 - 2,500 | 5-10 | Low to Medium |
-
-*Note: The overall token budget must account for the cumulative usage across all active agents in a single run cycle.*
-... (Rest remains the same)
