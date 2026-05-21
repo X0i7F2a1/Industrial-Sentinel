@@ -38,18 +38,6 @@ This phase takes the root cause analysis from Diagnosis and determines physical 
    docker-compose up --build
    ```
 3. **Run**: Start the system agents using the main entry point script (e.g., `python src/pipeline.py` for end-to-end test).
-
-## Token Consumption Estimation (For Xiaomi MiMo Orbit Program)
-The token cost is calculated based on complex, multi-step operations:
-*   **Perception:** High input tokens due to image encoding + detailed context prompt. Output tokens are low but structured.
-*   **Diagnosis:** Highest single-run cost due to the extensive CoT reasoning over a large knowledge base and defect report.
-*   **Decision:** Significant token expenditure for comprehensive trend analysis (SPC) prompting.
-*   **Execution:** Low, focused on validation logic; minimal LLM usage unless rollback is required.
-
-| Module | Operation | Input Tokens Est. | Output Tokens Est. | Total Cost / Run | Calls / Day | Est. Monthly Tokens (30 days) |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Perception Agent | Defect Analysis | 8,000 - 12,000 | 500 | ~8,500 - 12,500 | 100+ | Very High (>1M) |
-| Diagnosis Agent | Root Cause Diagnosis | 10,000 - 14,000 | 1,500 | ~11,500 - 16,500 | 30-50 | Medium to High |
 | Decision Agent | Optimization Strategy | 8,000 - 12,000 | 2,000 | ~10,000 - 14,000 | 10-20 | Medium |
 | Execution Agent | Adjustment/Monitor | 500 - 2,000 | 500 | ~1,000 - 2,500 | 5-10 | Low to Medium |
 
