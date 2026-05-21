@@ -1,0 +1,33 @@
+# config/agents.yaml
+---
+global_defaults:
+  rate_limit: 10 # Calls per minute
+
+agents:
+  perception:
+    description: "Analyzes images to detect physical defects (scratch, misalignment, missing components)."
+    subscribed_message_types: ["defect_image"]
+    published_message_types: ["defect.detected", "diagnosis.request"]
+    tool_definitions: ["detect_defects(image, model) -> DefectReport"]
+    rate_limits: 20
+
+  diagnosis:
+    description: "Determines the root cause and nature of detected defects."
+    subscribed_message_types: ["defect.detected", "optimization.request"]
+    published_message_types: ["diagnosis.complete", "optimization.report"]
+    tool_definitions: ["analyze_defects(DefectReport) -> DiagnosisReport"]
+    rate_limits: 10
+
+  decision:
+    description: "Decides on corrective actions (e.g., adjust process parameters, flag line stop)."
+    subscribed_message_types: ["diagnosis.complete", "optimization.report"]
+    published_message_types: ["action.recommended", "execution.request"]
+    tool_definitions: ["assess_risk(DiagnosisReport) -> SuggestedAction"]
+    rate_limits: 5
+
+  execution:
+    description: "Executes physical or simulated corrective actions (e.g., adjusting reflow oven temperature)."
+    subscribed_message_types: ["action.recommended", "execution.request"]
+    published_message_types: ["inspection.complete"]
+    tool_definitions: ["apply_adjustment(param, value) -> ExecutionResult"]
+    rate_limits: 50

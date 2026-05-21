@@ -1,0 +1,16 @@
+# config/settings.yaml
+---
+system:
+  default_model: "mimo-v2.5-pro"
+  max_tokens: 8192
+  temperature: 0.1
+  timeout: 60
+
+api:
+  base_url: "${MIMO_API_BASE_URL}" # Loaded from environment variables
+  key: "${MIMO_API_KEY}"
+
+logging:
+  level: INFO
+  log_file: logs/system.log
+---
